@@ -1,0 +1,164 @@
+{
+  "accuracy": [
+    {
+      "sample": "flagged WB months excluded",
+      "model": "Naive (last value)",
+      "n": 480,
+      "MAE_pp": 2.345,
+      "RMSE_pp": 3.247
+    },
+    {
+      "sample": "flagged WB months excluded",
+      "model": "SARIMA",
+      "n": 480,
+      "MAE_pp": 1.933,
+      "RMSE_pp": 2.639
+    },
+    {
+      "sample": "flagged WB months excluded",
+      "model": "ETS",
+      "n": 480,
+      "MAE_pp": 2.188,
+      "RMSE_pp": 3.068
+    },
+    {
+      "sample": "flagged WB months excluded",
+      "model": "Ensemble-F0 top-3 (validation-selected)",
+      "n": 480,
+      "MAE_pp": 1.945,
+      "RMSE_pp": 2.643
+    },
+    {
+      "sample": "flagged WB months excluded",
+      "model": "Ensemble-F0 pool (equal weights)",
+      "n": 480,
+      "MAE_pp": 1.904,
+      "RMSE_pp": 2.606
+    },
+    {
+      "sample": "flagged WB months excluded",
+      "model": "SARIMA-avg4 (all specs averaged)",
+      "n": 480,
+      "MAE_pp": 1.843,
+      "RMSE_pp": 2.611
+    },
+    {
+      "sample": "flagged WB months excluded",
+      "model": "Local linear trend (state space)",
+      "n": 480,
+      "MAE_pp": 2.237,
+      "RMSE_pp": 3.15
+    },
+    {
+      "sample": "flagged WB months included",
+      "model": "Naive (last value)",
+      "n": 504,
+      "MAE_pp": 2.68,
+      "RMSE_pp": 3.936
+    },
+    {
+      "sample": "flagged WB months included",
+      "model": "SARIMA",
+      "n": 504,
+      "MAE_pp": 2.177,
+      "RMSE_pp": 3.15
+    },
+    {
+      "sample": "flagged WB months included",
+      "model": "ETS",
+      "n": 504,
+      "MAE_pp": 2.464,
+      "RMSE_pp": 3.589
+    },
+    {
+      "sample": "flagged WB months included",
+      "model": "Ensemble-F0 top-3 (validation-selected)",
+      "n": 504,
+      "MAE_pp": 2.228,
+      "RMSE_pp": 3.263
+    },
+    {
+      "sample": "flagged WB months included",
+      "model": "Ensemble-F0 pool (equal weights)",
+      "n": 504,
+      "MAE_pp": 2.202,
+      "RMSE_pp": 3.278
+    },
+    {
+      "sample": "flagged WB months included",
+      "model": "SARIMA-avg4 (all specs averaged)",
+      "n": 504,
+      "MAE_pp": 2.133,
+      "RMSE_pp": 3.266
+    },
+    {
+      "sample": "flagged WB months included",
+      "model": "Local linear trend (state space)",
+      "n": 504,
+      "MAE_pp": 2.482,
+      "RMSE_pp": 3.586
+    }
+  ],
+  "llt_by_horizon": [
+    {
+      "h": 1,
+      "MAE_naive": 1.535,
+      "RMSE_naive": 2.177,
+      "MAE_SARIMA": 1.576,
+      "RMSE_SARIMA": 2.18,
+      "MAE_LLT": 1.702,
+      "RMSE_LLT": 2.351,
+      "LLT_minus_naive_MAE": 0.167
+    },
+    {
+      "h": 2,
+      "MAE_naive": 2.082,
+      "RMSE_naive": 2.752,
+      "MAE_SARIMA": 1.83,
+      "RMSE_SARIMA": 2.436,
+      "MAE_LLT": 1.983,
+      "RMSE_LLT": 2.733,
+      "LLT_minus_naive_MAE": -0.099
+    },
+    {
+      "h": 3,
+      "MAE_naive": 2.3,
+      "RMSE_naive": 3.185,
+      "MAE_SARIMA": 1.925,
+      "RMSE_SARIMA": 2.603,
+      "MAE_LLT": 2.219,
+      "RMSE_LLT": 3.175,
+      "LLT_minus_naive_MAE": -0.081
+    },
+    {
+      "h": 4,
+      "MAE_naive": 2.67,
+      "RMSE_naive": 3.678,
+      "MAE_SARIMA": 2.069,
+      "RMSE_SARIMA": 2.797,
+      "MAE_LLT": 2.431,
+      "RMSE_LLT": 3.358,
+      "LLT_minus_naive_MAE": -0.239
+    },
+    {
+      "h": 5,
+      "MAE_naive": 2.8,
+      "RMSE_naive": 3.802,
+      "MAE_SARIMA": 2.108,
+      "RMSE_SARIMA": 2.888,
+      "MAE_LLT": 2.515,
+      "RMSE_LLT": 3.459,
+      "LLT_minus_naive_MAE": -0.285
+    },
+    {
+      "h": 6,
+      "MAE_naive": 2.681,
+      "RMSE_naive": 3.579,
+      "MAE_SARIMA": 2.093,
+      "RMSE_SARIMA": 2.854,
+      "MAE_LLT": 2.571,
+      "RMSE_LLT": 3.637,
+      "LLT_minus_naive_MAE": -0.11
+    }
+  ]
+}

@@ -24,6 +24,6 @@ On the new empty repository page click **uploading an existing file**, drag the 
 ## After pushing
 * Paste the repository URL into `report/body.tex` (Reproducibility section) and recompile on Overleaf.
 * Add a short repository description and topics (e.g. `electric-vehicles`, `forecasting`, `shap`).
-* Test it once from a clean copy: `git clone <url>`, `pip install -r requirements.txt`, `python run_all.py` (about 3.5 minutes on 2 cores) should regenerate every table and figure.
+* Test it once from a clean copy: `git clone <url>`, `pip install -r requirements.txt`, `python run_all.py` (about 20 minutes on 2 cores) should regenerate every table and figure.
 * Do not upload raw personal data or credentials. Nothing like that is in this folder. The two team-tracking files (earlier-version comparison and review responses) are deliberately not included.
 * Later changes: `git add .`, `git commit -m "message"`, `git push`.

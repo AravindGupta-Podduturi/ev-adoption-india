@@ -13,11 +13,13 @@ from common import *
 NAIVE = "Naive (last value)"
 PRIMARY = "Ensemble-F0 top-3 (validation-selected)"
 EXPLORATORY = ["Ensemble-F0 pool (equal weights)", "SARIMA-avg4 (all specs averaged)"]
+LLT = "Local linear trend (state space)"   # specification declared 2026-11-28 (docs/LOCAL_TREND_MODEL_SPEC.md), added after earlier results
 
 
 def status(m):
     if m == PRIMARY: return "PRIMARY (pre-declared)"
     if m in EXPLORATORY: return "exploratory (added after seeing test results)"
+    if m == LLT: return "exploratory (spec pre-declared, added after earlier results)"
     if m.startswith(("Naive", "Moving", "Seasonal")): return "benchmark"
     return "comparison model"
 
@@ -51,7 +53,7 @@ def add_eval(eid, label, g, level, wb_excl, horizons, source, model_filter=None)
 ev = pd.read_csv(TAB_DIR / "04_rolling_origin_predictions.csv", parse_dates=["date"])
 ev = ev[~ev.model.str.contains(r"\[backlog")]
 test = ev[(ev.period == "test")]
-KEEP = [PRIMARY] + EXPLORATORY + ["SARIMA", "ETS", "PSD (pooled seasonal + damped trend)", "Ridge-F0", "LightGBM-F0", "XGBoost-F0", "Ridge-F2", "LightGBM-F2", "XGBoost-F2",
+KEEP = [PRIMARY] + EXPLORATORY + [LLT, "SARIMA", "ETS", "PSD (pooled seasonal + damped trend)", "Ridge-F0", "LightGBM-F0", "XGBoost-F0", "Ridge-F2", "LightGBM-F2", "XGBoost-F2",
                                   "Moving average (3m)", "Seasonal naive + YoY growth", NAIVE]
 clean = test[test.flag == 0]
 add_eval("E1", "State-level rolling origin, all test targets", clean, "state-level (4 states)", "yes", "1-6", "04_rolling_origin_predictions.csv", KEEP)
@@ -62,7 +64,7 @@ add_eval("E1c", "State-level rolling origin, flagged WB months INCLUDED (sensiti
 bt = pd.read_csv(TAB_DIR / "10_backtest_forecasts.csv", parse_dates=["date"])
 bt = bt[bt.policy == "as_reported"]
 add_eval("E2", "Fixed-origin backtest: train to Mar-2026, forecast Apr-Sep 2026 (single origin)", bt, "state-level (4 states)", "yes (none in window)", "1-6", "10_backtest_forecasts.csv",
-         [PRIMARY] + EXPLORATORY + ["SARIMA", "ETS", "Ridge-F0", "LightGBM-F0", "XGBoost-F0", "Ridge-F2", "LightGBM-F2", "XGBoost-F2", NAIVE])
+         [PRIMARY] + EXPLORATORY + [LLT, "SARIMA", "ETS", "Ridge-F0", "LightGBM-F0", "XGBoost-F0", "Ridge-F2", "LightGBM-F2", "XGBoost-F2", NAIVE])
 
 ag = pd.read_csv(TAB_DIR / "09_aggregate_metrics_as_reported.csv")
 agp = pd.read_csv(TAB_DIR / "09_aggregate_rolling_predictions.csv", parse_dates=["date"]) if (TAB_DIR / "09_aggregate_rolling_predictions.csv").exists() else None

@@ -1,0 +1,15 @@
+,sample,model,n,MAE_pp,RMSE_pp
+0,flagged WB months excluded,Naive (last value),480,2.345,3.247
+1,flagged WB months excluded,SARIMA,480,1.933,2.639
+2,flagged WB months excluded,ETS,480,2.188,3.068
+3,flagged WB months excluded,Ensemble-F0 top-3 (validation-selected),480,1.945,2.643
+4,flagged WB months excluded,Ensemble-F0 pool (equal weights),480,1.904,2.606
+5,flagged WB months excluded,SARIMA-avg4 (all specs averaged),480,1.843,2.611
+6,flagged WB months excluded,Local linear trend (state space),480,2.237,3.15
+7,flagged WB months included,Naive (last value),504,2.68,3.936
+8,flagged WB months included,SARIMA,504,2.177,3.15
+9,flagged WB months included,ETS,504,2.464,3.589
+10,flagged WB months included,Ensemble-F0 top-3 (validation-selected),504,2.228,3.263
+11,flagged WB months included,Ensemble-F0 pool (equal weights),504,2.202,3.278
+12,flagged WB months included,SARIMA-avg4 (all specs averaged),504,2.133,3.266
+13,flagged WB months included,Local linear trend (state space),504,2.482,3.586

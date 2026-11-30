@@ -84,7 +84,7 @@ save_table(tab.round(4), "10_backtest_metrics")
 # West Bengal policy comparison (exogenous-free models)
 pol_rows = []
 for pol, g in fc.groupby("policy"):
-    for m in [HEADLINE, POOL, CLASSIC_ENS, "SARIMA", "ETS", "PSD (pooled seasonal + damped trend)", "SARIMA-avg4 (all specs averaged)", "Ridge-F0", "LightGBM-F0", "XGBoost-F0"]:
+    for m in [HEADLINE, POOL, CLASSIC_ENS, "SARIMA", "ETS", "PSD (pooled seasonal + damped trend)", "SARIMA-avg4 (all specs averaged)", "Local linear trend (state space)", "Ridge-F0", "LightGBM-F0", "XGBoost-F0"]:
         d = g[g.model == m]
         pol_rows.append({"policy": pol, "model": m, "MAE_pp_all_states": 100 * d.abs_err.mean(), "MAE_pp_West_Bengal": 100 * d[d.state == ANOMALY_STATE].abs_err.mean(),
                          "MAE_pp_other_3_states": 100 * d[d.state != ANOMALY_STATE].abs_err.mean()})

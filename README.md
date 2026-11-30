@@ -32,12 +32,15 @@ registrations) in Delhi, Maharashtra, Tamil Nadu and West Bengal - and can we fo
 
 **Why README previously quoted 1.90 and an older comparison 1.94:** 1.90 is the exploratory pool, 1.94 the primary top-3, both on E1. The older comparison file also used a window ending Aug-2026. Both are now in one table with the same window.
 
+* **Local-linear-trend state-space model** (per state, no covariates; specification written in `docs/LOCAL_TREND_MODEL_SPEC.md` before it was run; exploratory because it was proposed after earlier results; reported whatever the outcome). E1 MAE 2.24 (worse than SARIMA by 0.30 pp; 0.11 pp below naive 2.34 overall, better than naive at horizons 2-6 and worse at horizon 1; own 80% intervals cover 77%); E2 MAE 3.64 vs naive 1.70 (more than twice as bad). Details: `outputs/tables/15_*.csv` (stage 15).
+* **Interval calibration by horizon (stage 13).** Intervals from each horizon's own past errors covered 75% in E1 (88% at h=1, 60% at h=6). Pooling errors scaled by h^p with p estimated from past errors gives 80% (79-86% at every horizon). This method was written after the first result was seen, so its coverage is not an independent confirmation.
+* **Source and vintage sensitivity (stage 14, `docs/PUBLICATION_VINTAGES.md`).** Under ten alternative lag and charging-data rules covariates never help: F2 minus F0 is +0.07 to +0.27 pp on average. All values are latest-vintage; first-release values are not recoverable.
 * **Covariates do not help once release dates are respected.** F1/F2 *raise* error by 0.04-0.15 pp (E1, `04_covariate_value_F0_F1_F2.csv`).
 * **No driver is robust** in the retrospective layer (SHAP + both fixed-effects specs must agree). Charging (4 snapshots) and GSDP (annual) track calendar time; no elasticity or what-if claims.
 * **West Bengal Nov-2025..Feb-2026:** evidence consistent with an e-rickshaw registration backlog (excess EVs / excess three-wheelers = 1.01, correlation 0.98; stage 07). **This is not officially verified.** The backlog-removed series is an *assumption-based sensitivity treatment*, not corrected ground truth. In the E2 backtest it made West Bengal *worse* (3.84 vs 0.81 pp), so WB forecasts are shown as a range across as-reported / capped / backlog-removed (`05_forecast_next6m.csv`).
 * **80% intervals** cover 75% overall in E1 (88% at h=1, 60% at h=6): long-horizon intervals are too narrow.
 * **R-squared is moderate and fades:** E1 pooled R2 0.47 for the primary model; within-state R2 is below 0 (`08_additional_metrics.csv`).
-* **Frozen forecasts** (`data/frozen_forecasts_*.csv`, never overwritten, scored by stage 06 when actuals arrive): origin Aug-2026 scored on Sep-2026 (4 forecasts only, anecdotal); later files await actuals.
+* **Frozen forecasts** (`data/frozen_forecasts_*.csv`, never overwritten, SHA-256 and earliest auditable timestamp (git commit time of the first push) in `data/frozen_forecasts_registry.csv`, scored by stage 06). The origin-Aug file scored on Sep-2026 (4 forecasts) is **retrospective**, because September data had been downloaded on 9 Oct 2026 before the file was committed. Only months that begin after a file's committed timestamp are prospective (Dec-2026 onward).
 
 ## Aggregate (pooled) analysis - stage 09
 The four states combined into one series (EV registrations / all registrations; Maharashtra dominates; **not India**).
@@ -63,17 +66,20 @@ data/frozen_forecasts_made_*.csv  forecasts frozen on the dates shown (scored by
 07_west_bengal_evidence.py    in-data evidence audit of the WB episode
 10_fixed_origin_backtest.py   E2 fixed-origin backtest, origin Mar-2026
 05_final_forecast_and_scenarios.py   next-6-month forecast under 3 WB policies + what-if
-06_frozen_forecast_scorecard.py      scores frozen files against later actuals
+06_frozen_forecast_scorecard.py      scores frozen files; classes months retrospective / in progress / prospective by commit timestamp
 08_additional_metrics.py      R2, percentage errors, skill vs naive
 09_aggregate_analysis.py      E3 pooled series: forecast, top-down vs bottom-up, drivers
+13_interval_calibration.py    80% interval coverage by horizon and method
+14_vintage_sensitivity.py     covariate value under 10 alternative release-lag and charging-data rules
+15_extra_checks.py            flagged West Bengal months included; local linear trend by horizon and its interval calibration
 11_master_results_table.py    docs/MASTER_RESULTS_TABLE.md (single source of every reported number)
 12_report_figures.py          report/figs/*.pdf for the paper
 forecast_engine.py / common.py / forecasting_utils.py / vintage.py   shared code
-run_all.py                    runs all stages in order (about 3.5 min on 2 CPU cores, measured 2026-11-18)
+run_all.py                    runs all stages in order (about 20 min on 2 CPU cores, measured 2026-11-29; stage 14 is about 14 of them)
 EV_Adoption_End_to_End.ipynb  executed notebook (one cell per stage)
 outputs/figures, outputs/tables   all results
 report/                       Overleaf (IEEEtran) sources of the paper: main.tex, abstract.tex, body.tex, refs.tex, figs/ (see report/OVERLEAF_GUIDE.md)
-docs/                         GITHUB_GUIDE, MASTER_RESULTS_TABLE, OBJECTIVES_AND_BACKTEST_SCORECARD, DATA_SOURCES, frozen-forecast scorecard
+docs/                         PUBLICATION_VINTAGES, LOCAL_TREND_MODEL_SPEC, GITHUB_GUIDE, MASTER_RESULTS_TABLE, OBJECTIVES_AND_BACKTEST_SCORECARD, DATA_SOURCES, frozen-forecast scorecard
 scripts/                      data-extraction script for the 2026 NASA POWER weather months
 ```
 
@@ -81,10 +87,12 @@ scripts/                      data-extraction script for the 2026 NASA POWER wea
 ```bash
 python -m venv .venv && source .venv/bin/activate      # Python 3.11+
 pip install -r requirements.txt
-python run_all.py                                       # regenerates every table and figure (about 3.5 min on 2 cores)
+python run_all.py                                       # regenerates every table and figure (about 20 min on 2 cores)
 python 00a_apply_reference_data.py                      # (part of run_all) rebuilds the dataset from data/raw + data/external
 ```
 Seed 42 throughout; hyper-parameters are tuned on 2022-24 only and then frozen; no model is selected on the test window.
+
+**Clean-environment check (2026-11-29).** A fresh virtual environment, a clean copy of the repository and `python run_all.py` regenerated all 76 tables and 4 figures without errors. Headline results agree to two decimals; a few last-digit differences (for example skill versus naive 17.0 versus 17.1, MAE differences below 0.01 pp) come from floating-point noise across library patch versions. Distinct-value counts of price series in `01_granularity_audit.csv` are sensitive to that noise.
 
 ## Method summary
 * **Target:** EV share of new registrations per state-month. Direct-count and fuel/category columns are excluded as leaky (stage 02).

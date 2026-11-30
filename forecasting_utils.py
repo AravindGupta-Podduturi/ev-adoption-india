@@ -10,6 +10,7 @@ import numpy as np
 import pandas as pd
 from statsmodels.tsa.holtwinters import ExponentialSmoothing
 from statsmodels.tsa.statespace.sarimax import SARIMAX
+from statsmodels.tsa.statespace.structural import UnobservedComponents
 
 STATES = ["Delhi", "Maharashtra", "Tamil Nadu", "West Bengal"]
 LOG_EXOG = ("charging_stations", "nsdp_per_capita")
@@ -121,3 +122,21 @@ def fit_forecast_sarima(y, steps, spec):
         return np.exp(m.forecast(steps))
     except Exception:
         return np.repeat(y[-1], steps)
+
+def fit_forecast_llt(y, steps):
+    """Local-linear-trend state-space model (stochastic level + slope, deterministic monthly seasonal) on log(y).
+    Specification declared in docs/LOCAL_TREND_MODEL_SPEC.md; falls back to the last value if the optimiser fails."""
+    try:
+        with warnings.catch_warnings():
+            warnings.simplefilter("ignore")
+            m = UnobservedComponents(np.log(y), level="local linear trend", seasonal=12, stochastic_seasonal=False).fit(disp=False, maxiter=200)
+        f = np.exp(m.forecast(steps))
+        if not np.all(np.isfinite(f)):
+            raise ValueError("non-finite forecast")
+        return f
+    except Exception:
+        LLT_FALLBACKS.append(len(y))
+        return np.repeat(y[-1], steps)
+
+
+LLT_FALLBACKS = []

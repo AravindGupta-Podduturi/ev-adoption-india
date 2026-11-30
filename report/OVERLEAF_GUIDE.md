@@ -12,9 +12,7 @@
 ## What you must change by hand before submission (search for `MANUAL` in the files)
 | File | What to change |
 |---|---|
-| `body.tex`, section "Reproducibility" (search `GitHub repository link`) | Replace `[GitHub repository link]` with your repository URL, then delete the trailing `% MANUAL` comment |
 | `body.tex`, "AI Use Declaration" (search `team to confirm`) | State the real AI-generated share (must be at most 20%), delete the bracket text and the `% MANUAL` comment. Rewrite as much prose as you can in your own words, since the draft text was AI-assisted |
-| `refs.tex`, `\bibitem{nasa}` | Add the date you ran the NASA POWER script (printed in the output file's Metadata sheet) |
 | `refs.tex`, `\bibitem{sansad}` and `\bibitem{mospi}` | Open each URL once and check it loads and matches the citation (the Rajya Sabha annexure also gives exact Delhi and West Bengal Aug-2026 charging values; see `docs/DATA_SOURCES.md`) |
 | `main.tex` | Check author names, student IDs and email addresses |
 | `body.tex`, Acknowledgment | Confirm the wording |

@@ -16,6 +16,7 @@ Ridge-F2,1.7325,2.8057
 XGBoost-F1,1.7128,2.8563
 XGBoost-F2,1.6986,2.9033
 LightGBM-F2,1.7023,2.8985
+Local linear trend (state space),1.8587,2.7479
 Moving average (3m),1.7121,2.9513
 Naive (last value),1.9393,2.893
 Seasonal naive,2.048,2.9894

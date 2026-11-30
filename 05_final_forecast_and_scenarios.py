@@ -51,10 +51,11 @@ save_table(fc_out, "05_forecast_next6m", index=False)
 frozen_name = f"frozen_forecasts_made_{pd.Timestamp.today():%Y-%m-%d}.csv"
 _already = [p_ for p_ in (BASE_DIR / "data").glob("frozen_forecasts_made_*.csv")
             if {"data_cutoff", "headline_model"} <= set(pd.read_csv(p_, nrows=1).columns)
-            and pd.read_csv(p_, nrows=1).data_cutoff.iloc[0] == f"{DATA_CUTOFF:%Y-%m}" and pd.read_csv(p_, nrows=1).headline_model.iloc[0] == HEADLINE]
-if not _already:                                                      # freeze ONCE per (data cut-off, headline definition); never overwrite
-    fc_out[["state", "h", "date", "policy", "Headline", "Pool (equal weights)", "lo80", "hi80", "SARIMA", "ETS", "XGBoost-F0"]].assign(
-        data_cutoff=f"{DATA_CUTOFF:%Y-%m}", headline_model=HEADLINE).to_csv(BASE_DIR / "data" / frozen_name, index=False)
+            and pd.read_csv(p_, nrows=1).data_cutoff.iloc[0] == f"{DATA_CUTOFF:%Y-%m}" and pd.read_csv(p_, nrows=1).headline_model.iloc[0] == HEADLINE
+            and (pd.read_csv(p_, nrows=1).interval_method.iloc[0] if "interval_method" in pd.read_csv(p_, nrows=1).columns else "per_horizon") == "scaled"]
+if not _already:                                                      # freeze ONCE per (data cut-off, headline definition, interval method); never overwrite; register in data/frozen_forecasts_registry.csv after the first push
+    fc_out[["state", "h", "date", "policy", "Headline", "Pool (equal weights)", "lo80", "hi80", "SARIMA", "ETS", "XGBoost-F0", "Local linear trend (state space)"]].assign(
+        data_cutoff=f"{DATA_CUTOFF:%Y-%m}", headline_model=HEADLINE, interval_method="scaled").to_csv(BASE_DIR / "data" / frozen_name, index=False)
     print("  [frozen]", frozen_name)
 else:
     print("  [frozen file for this data cut-off and headline already exists - not overwritten]:", _already[0].name)

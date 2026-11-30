@@ -16,6 +16,7 @@ Ridge-F2,-0.156,-0.328,-0.0,True
 XGBoost-F1,-0.146,-0.283,-0.017,True
 XGBoost-F2,-0.134,-0.274,-0.003,True
 LightGBM-F2,-0.134,-0.28,0.001,False
+Local linear trend (state space),-0.108,-0.407,0.18,False
 Moving average (3m),-0.106,-0.232,0.026,False
 Seasonal naive,0.104,-0.331,0.497,False
 Seasonal naive + YoY growth,0.201,0.004,0.405,False

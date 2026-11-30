@@ -1,0 +1,31 @@
+{
+  "E1_overall": {
+    "per_horizon": {
+      "coverage": 0.752,
+      "width_pp": 6.586,
+      "n": 480
+    },
+    "scaled": {
+      "coverage": 0.804,
+      "width_pp": 6.66,
+      "n": 480
+    },
+    "sqrt_h": {
+      "coverage": 0.81,
+      "width_pp": 7.386,
+      "n": 480
+    }
+  },
+  "E2": {
+    "per_horizon": {
+      "covered": 22,
+      "n": 24,
+      "mean_width_pp": 6.650918335014218
+    },
+    "scaled": {
+      "covered": 22,
+      "n": 24,
+      "mean_width_pp": 6.79250852925349
+    }
+  }
+}

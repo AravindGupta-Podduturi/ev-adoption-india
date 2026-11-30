@@ -1,0 +1,11 @@
+rule,description,n_forecasts_per_model,F1-F0_mean_over_3_models_pp,F1-F0_best_of_3_pp,F2-F0_mean_over_3_models_pp,F2-F0_best_of_3_pp
+base (as in the paper),monthly lag 1; charging release = label+1; GSDP 24 months,88,0.0621,0.0345,0.1025,0.0565
+monthly lag 0,monthly covariates visible at month end (optimistic),88,0.0848,0.0575,0.0745,0.042
+monthly lag 2,monthly covariates visible 2 months later,88,0.1018,0.0519,0.1496,0.055
+monthly lag 3,monthly covariates visible 3 months later (conservative),88,0.1222,0.0759,0.161,0.0985
+charging release = label month,charging visible one month earlier,88,0.0621,0.0345,0.1024,0.0659
+charging release = label+4,charging visible three months later,88,0.0621,0.0345,0.131,0.0492
+GSDP lag 12,GSDP visible 12 months after FY start,88,0.0621,0.0345,0.0824,0.0149
+GSDP lag 36,GSDP visible 36 months after FY start,88,0.0621,0.0345,0.2662,0.1256
+charging: operational-definition snapshots only,drops the 'installed in last five years' and Aug-2026 snapshots,88,0.0621,0.0345,0.0917,-0.0034
+charging: no estimated values,drops snapshot rows flagged approximate,88,0.0621,0.0345,0.1025,0.0565

@@ -7,4 +7,7 @@ PSD (pooled seasonal + damped trend),SARIMA,0.21,0.024,0.39
 LightGBM-F0,SARIMA,0.211,0.007,0.415
 XGBoost-F0,SARIMA,0.2,-0.003,0.406
 Ridge-F0,SARIMA,0.109,-0.087,0.305
+Local linear trend (state space),Naive (last value),-0.108,-0.407,0.18
+Local linear trend (state space),SARIMA,0.303,0.104,0.492
+Local linear trend (state space),Ensemble-F0 top-3 (validation-selected),0.292,0.163,0.438
 Ensemble-All top-3 (validation-selected),Ensemble-F0 top-3 (validation-selected),0.005,-0.02,0.031

@@ -25,7 +25,7 @@ from sklearn.preprocessing import StandardScaler
 import json
 
 from common import ANOMALY_START, ANOMALY_STATE, SEED, STATES, TARGET, TAB_DIR
-from forecasting_utils import (SARIMA_SPECS, base_level, fit_forecast_ets, fit_forecast_psd, fit_forecast_sarima, make_rows,
+from forecasting_utils import (SARIMA_SPECS, base_level, fit_forecast_ets, fit_forecast_llt, fit_forecast_psd, fit_forecast_sarima, make_rows,
                                ml_feature_names, pooled_seasonal)
 
 HORIZONS = [1, 2, 3, 4, 5, 6]
@@ -111,6 +111,7 @@ def run_origin(o: int, Y: dict, EX: dict, fsets: dict, dates, n_jobs: int = -1, 
     for s in STATES:
         y = Yo[s]
         ets, sar, psd = fit_forecast_ets(y, 6), fit_forecast_sarima(y, 6, choice[s]), fit_forecast_psd(y, 6, sf)
+        llt = fit_forecast_llt(y, 6)   # exploratory, spec in docs/LOCAL_TREND_MODEL_SPEC.md; never part of any ensemble
         avg = np.exp(np.mean([np.log(fit_forecast_sarima(y, 6, sp)) for sp in SARIMA_SPECS], axis=0))
         b, b_ly = base_level(y, o), np.mean(y[o - 14:o - 11])
         for h in HORIZONS:
@@ -118,7 +119,7 @@ def run_origin(o: int, Y: dict, EX: dict, fsets: dict, dates, n_jobs: int = -1, 
             add("Naive (last value)", s, h, y[o]); add("Moving average (3m)", s, h, b)
             add("Seasonal naive", s, h, y[t - 12]); add("Seasonal naive + YoY growth", s, h, y[t - 12] * b / b_ly)
             add("ETS", s, h, ets[h - 1]); add("SARIMA", s, h, sar[h - 1]); add("PSD (pooled seasonal + damped trend)", s, h, psd[h - 1])
-            add("SARIMA-avg4 (all specs averaged)", s, h, avg[h - 1])
+            add("SARIMA-avg4 (all specs averaged)", s, h, avg[h - 1]); add("Local linear trend (state space)", s, h, llt[h - 1])
     f = pd.DataFrame(out)
     top3 = json.loads((TAB_DIR / "04_ensemble_membership.json").read_text())["ensemble_members"][PRIMARY]   # fixed on the 2024 validation window
     if all(m in set(f.model) for m in F0_POOL):                       # ensembles
@@ -129,11 +130,28 @@ def run_origin(o: int, Y: dict, EX: dict, fsets: dict, dates, n_jobs: int = -1, 
     return f
 
 
-def interval_quantiles(pred_path, o: int, model: str = HEADLINE) -> pd.DataFrame:
-    """10%/90% quantiles of log(actual/forecast) by horizon, using ONLY errors realised by origin o (target t <= o), WB drive months excluded."""
+def _log_errors(pred_path, o: int, model: str, include_flagged: bool = False):
     ev = pd.read_csv(pred_path)
-    e = ev[(ev.model == model) & (ev.flag == 0) & (ev.t <= o)].copy()
+    e = ev[(ev.model == model) & ((ev.flag == 0) | include_flagged) & (ev.t <= o)].copy()      # only errors realised by origin o; WB drive months excluded
     e["log_err"] = np.log(e.y_true / e.y_pred)
-    q = e.groupby("h").log_err.quantile([0.10, 0.90]).unstack(); q.columns = ["q10", "q90"]
-    q["n_errors"] = e.groupby("h").size()
-    return q
+    return e
+
+
+def interval_quantiles(pred_path, o: int, model: str = HEADLINE, method: str = "scaled", include_flagged: bool = False) -> pd.DataFrame:
+    """10%/90% quantiles of log(actual/forecast) by horizon, using ONLY errors realised by origin o (target t <= o), WB drive months excluded.
+
+    method="per_horizon": empirical quantiles of each horizon's own errors (the original method; long horizons rest on few, stale errors).
+    method="scaled"     : errors of all horizons pooled after dividing by h**p, quantiles re-scaled by h**p; the exponent p is the slope of
+                          log(sd of errors) on log(h) estimated from errors realised by the origin (clipped to 0..0.5; 0 if too few).
+    """
+    e = _log_errors(pred_path, o, model, include_flagged)
+    if method == "per_horizon":
+        q = e.groupby("h").log_err.quantile([0.10, 0.90]).unstack(); q.columns = ["q10", "q90"]
+        q["n_errors"] = e.groupby("h").size()
+        return q
+    g = e.groupby("h").log_err.agg(["std", "count"]); g = g[g["count"] >= 6]
+    p = float(np.clip(np.polyfit(np.log(g.index.values), np.log(g["std"].values), 1)[0], 0, 0.5)) if len(g) >= 3 else 0.0
+    sc = e.log_err / e.h ** p
+    lo, hi = np.quantile(sc, 0.10), np.quantile(sc, 0.90)
+    hs = np.array(HORIZONS)
+    return pd.DataFrame({"q10": lo * hs ** p, "q90": hi * hs ** p, "n_errors": len(e), "exponent": p}, index=pd.Index(hs, name="h"))

@@ -105,6 +105,7 @@ def add(model, s, o, h, pred):
                     "y_pred": float(pred), "flag": int(FLAG[s][t])})
 
 
+LLT_RECORDS = []   # local-linear-trend model (docs/LOCAL_TREND_MODEL_SPEC.md): kept OUT of model/ensemble selection, appended after the ensembles are fixed
 origins_by_h = {h: [t - h for t in EVAL_T] for h in HORIZONS}
 all_origins = sorted({o for v in origins_by_h.values() for o in v})
 for o in all_origins:
@@ -115,6 +116,7 @@ for o in all_origins:
         ets, sar = fit_forecast_ets(hist, 6), fit_forecast_sarima(hist, 6, SARIMA_CHOICE[s])
         psd = fit_forecast_psd(hist, 6, sf)
         sar_avg = np.exp(np.mean([np.log(fit_forecast_sarima(hist, 6, sp)) for sp in SARIMA_SPECS], axis=0))   # spec-free average
+        llt = fit_forecast_llt(hist, 6)
         b = base_level(y, o); b_ly = np.mean(y[o - 14:o - 11])
         if s == ANOMALY_STATE:                     # sensitivity: same models fed the backlog-adjusted history
             ha = Y_ADJ[s][:o + 1]
@@ -124,6 +126,7 @@ for o in all_origins:
             if t not in EVAL_T:
                 continue
             add("Naive (last value)", s, o, h, y[o]); add("Moving average (3m)", s, o, h, b)
+            LLT_RECORDS.append({"model": "Local linear trend (state space)", "state": s, "o": o, "t": t, "h": h, "date": DATES[t], "y_true": Y[s][t], "y_pred": float(llt[h - 1]), "flag": int(FLAG[s][t])})
             add("Seasonal naive", s, o, h, y[t - 12]); add("Seasonal naive + YoY growth", s, o, h, y[t - 12] * b / b_ly)
             add("ETS", s, o, h, ets[h - 1]); add("SARIMA", s, o, h, sar[h - 1]); add("SARIMA-avg4 (all specs averaged)", s, o, h, sar_avg[h - 1]); add("PSD (pooled seasonal + damped trend)", s, o, h, psd[h - 1])
             if s == ANOMALY_STATE:
@@ -167,7 +170,9 @@ parts = []
 for name, members in ENS_DEF.items():
     e_ = ev[ev.model.isin(members)].groupby(["state", "o", "t", "h", "date", "y_true", "flag", "period"], as_index=False)["y_pred"].mean()
     e_["model"] = name; parts.append(e_)
-ev = pd.concat([ev] + parts, ignore_index=True)
+llt_df = pd.DataFrame(LLT_RECORDS); llt_df["period"] = np.where(llt_df.t <= T_TRAIN_END, "validation", "test")
+ev = pd.concat([ev] + parts + [llt_df], ignore_index=True)
+print(f"local-linear-trend optimiser fallbacks to naive: {len(LLT_FALLBACKS)}")
 ev["abs_err"] = (ev.y_true - ev.y_pred).abs()
 save_table(ev, "04_rolling_origin_predictions", index=False)
 save_json({"ensemble_members": ENS_DEF}, "04_ensemble_membership")
@@ -249,6 +254,7 @@ head_to_head = []
 champ = by_model_clean.index[0]    # best model on the test window - descriptive only, NOT used for any choice
 for a_, b_ in [(champ, "SARIMA"), ("Ensemble-F0 top-3 (validation-selected)", "SARIMA"), ("Ensemble-F0 pool (equal weights)", "SARIMA"), ("SARIMA-avg4 (all specs averaged)", "SARIMA"), ("PSD (pooled seasonal + damped trend)", "SARIMA"),
                ("LightGBM-F0", "SARIMA"), ("XGBoost-F0", "SARIMA"), ("Ridge-F0", "SARIMA"),
+               ("Local linear trend (state space)", "Naive (last value)"), ("Local linear trend (state space)", "SARIMA"), ("Local linear trend (state space)", "Ensemble-F0 top-3 (validation-selected)"),
                ("Ensemble-All top-3 (validation-selected)", "Ensemble-F0 top-3 (validation-selected)")]:
     if a_ == b_: continue
     dm, lo, hi = boot_diff(a_, b_, clean)

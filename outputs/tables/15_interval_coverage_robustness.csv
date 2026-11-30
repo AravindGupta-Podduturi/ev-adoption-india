@@ -1,0 +1,17 @@
+,scope,model,method,calibration_errors_include_flagged,coverage,width_pp,n
+0,scored: flagged excluded,Ensemble-F0 top-3 (validation-selected),per_horizon,False,0.752,6.586,480
+1,scored: flagged excluded,Ensemble-F0 top-3 (validation-selected),per_horizon,True,0.767,6.777,480
+2,scored: flagged excluded,Ensemble-F0 top-3 (validation-selected),scaled,False,0.804,6.66,480
+3,scored: flagged excluded,Ensemble-F0 top-3 (validation-selected),scaled,True,0.812,6.889,480
+4,scored: flagged excluded,Local linear trend (state space),per_horizon,False,0.758,6.902,480
+5,scored: flagged excluded,Local linear trend (state space),per_horizon,True,0.769,7.023,480
+6,scored: flagged excluded,Local linear trend (state space),scaled,False,0.767,6.969,480
+7,scored: flagged excluded,Local linear trend (state space),scaled,True,0.779,7.082,480
+0,scored: flagged included,Ensemble-F0 top-3 (validation-selected),per_horizon,False,0.72,6.509,504
+1,scored: flagged included,Ensemble-F0 top-3 (validation-selected),per_horizon,True,0.734,6.694,504
+2,scored: flagged included,Ensemble-F0 top-3 (validation-selected),scaled,False,0.77,6.584,504
+3,scored: flagged included,Ensemble-F0 top-3 (validation-selected),scaled,True,0.778,6.808,504
+4,scored: flagged included,Local linear trend (state space),per_horizon,False,0.732,6.838,504
+5,scored: flagged included,Local linear trend (state space),per_horizon,True,0.742,6.954,504
+6,scored: flagged included,Local linear trend (state space),scaled,False,0.74,6.902,504
+7,scored: flagged included,Local linear trend (state space),scaled,True,0.752,7.012,504

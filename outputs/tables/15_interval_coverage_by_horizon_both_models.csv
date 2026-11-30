@@ -1,0 +1,25 @@
+,model,method,h,coverage,width_pp
+0,Ensemble-F0 top-3 (validation-selected),per_horizon,1,0.875,6.355
+1,Ensemble-F0 top-3 (validation-selected),per_horizon,2,0.825,6.708
+2,Ensemble-F0 top-3 (validation-selected),per_horizon,3,0.788,6.679
+3,Ensemble-F0 top-3 (validation-selected),per_horizon,4,0.738,6.604
+4,Ensemble-F0 top-3 (validation-selected),per_horizon,5,0.688,6.547
+5,Ensemble-F0 top-3 (validation-selected),per_horizon,6,0.6,6.622
+6,Ensemble-F0 top-3 (validation-selected),scaled,1,0.862,6.191
+7,Ensemble-F0 top-3 (validation-selected),scaled,2,0.8,6.452
+8,Ensemble-F0 top-3 (validation-selected),scaled,3,0.788,6.606
+9,Ensemble-F0 top-3 (validation-selected),scaled,4,0.8,6.751
+10,Ensemble-F0 top-3 (validation-selected),scaled,5,0.788,6.894
+11,Ensemble-F0 top-3 (validation-selected),scaled,6,0.788,7.065
+12,Local linear trend (state space),per_horizon,1,0.825,6.735
+13,Local linear trend (state space),per_horizon,2,0.762,6.749
+14,Local linear trend (state space),per_horizon,3,0.762,7.03
+15,Local linear trend (state space),per_horizon,4,0.725,6.926
+16,Local linear trend (state space),per_horizon,5,0.725,6.715
+17,Local linear trend (state space),per_horizon,6,0.75,7.255
+18,Local linear trend (state space),scaled,1,0.85,6.585
+19,Local linear trend (state space),scaled,2,0.762,6.82
+20,Local linear trend (state space),scaled,3,0.738,6.979
+21,Local linear trend (state space),scaled,4,0.738,7.066
+22,Local linear trend (state space),scaled,5,0.75,7.132
+23,Local linear trend (state space),scaled,6,0.762,7.23

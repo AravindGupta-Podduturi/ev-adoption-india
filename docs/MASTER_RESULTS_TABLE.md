@@ -27,6 +27,7 @@ Every number reported in the README, the scorecard and the paper comes from this
 | Ridge-F2 | comparison model | F2 | 2.19 | 2.91 | 19.8 | 0.36 | 6.7 |
 | XGBoost-F2 | comparison model | F2 | 2.21 | 3.02 | 19.7 | 0.31 | 5.7 |
 | LightGBM-F2 | comparison model | F2 | 2.21 | 3.04 | 19.6 | 0.30 | 5.7 |
+| Local linear trend (state space) | exploratory (spec pre-declared, added after earlier results) | F0 (history only) | 2.24 | 3.15 | 19.8 | 0.25 | 4.6 |
 | Moving average (3m) | benchmark | F0 (history only) | 2.24 | 2.97 | 20.8 | 0.33 | 4.5 |
 | Naive (last value) | benchmark | F0 (history only) | 2.34 | 3.25 | 22.1 | 0.21 | -0.0 |
 | Seasonal naive + YoY growth | benchmark | F0 (history only) | 2.55 | 3.58 | 21.6 | 0.03 | -8.6 |
@@ -48,6 +49,7 @@ Every number reported in the README, the scorecard and the paper comes from this
 | Moving average (3m) | benchmark | F0 (history only) | 1.71 | 2.45 | 17.4 | 0.62 | 11.7 |
 | Ridge-F2 | comparison model | F2 | 1.73 | 2.34 | 17.3 | 0.65 | 10.7 |
 | ETS | comparison model | F0 (history only) | 1.83 | 2.61 | 17.5 | 0.57 | 5.6 |
+| Local linear trend (state space) | exploratory (spec pre-declared, added after earlier results) | F0 (history only) | 1.86 | 2.66 | 17.9 | 0.56 | 4.2 |
 | Naive (last value) | benchmark | F0 (history only) | 1.94 | 2.70 | 19.9 | 0.54 | -0.0 |
 | Seasonal naive + YoY growth | benchmark | F0 (history only) | 2.07 | 2.79 | 19.4 | 0.51 | -6.9 |
 
@@ -61,6 +63,7 @@ Every number reported in the README, the scorecard and the paper comes from this
 | Ensemble-F0 pool (equal weights) | exploratory (added after seeing test results) | F0 (history only) | 2.56 | 3.26 | 21.0 | -0.57 | 11.3 |
 | Ridge-F0 | comparison model | F0 | 2.65 | 3.33 | 22.0 | -0.64 | 8.3 |
 | ETS | comparison model | F0 (history only) | 2.67 | 3.59 | 21.6 | -0.91 | 7.7 |
+| Local linear trend (state space) | exploratory (spec pre-declared, added after earlier results) | F0 (history only) | 2.75 | 3.72 | 22.4 | -1.04 | 5.0 |
 | Ridge-F2 | comparison model | F2 | 2.81 | 3.53 | 23.1 | -0.84 | 3.0 |
 | XGBoost-F0 | comparison model | F0 | 2.85 | 3.54 | 23.5 | -0.85 | 1.5 |
 | LightGBM-F0 | comparison model | F0 | 2.87 | 3.58 | 23.5 | -0.90 | 0.8 |
@@ -84,6 +87,7 @@ Every number reported in the README, the scorecard and the paper comes from this
 | XGBoost-F0 | comparison model | F0 | 2.45 | 3.58 | 21.6 | 0.16 | 8.6 |
 | LightGBM-F0 | comparison model | F0 | 2.46 | 3.58 | 21.7 | 0.15 | 8.2 |
 | ETS | comparison model | F0 (history only) | 2.46 | 3.59 | 21.3 | 0.15 | 8.0 |
+| Local linear trend (state space) | exploratory (spec pre-declared, added after earlier results) | F0 (history only) | 2.48 | 3.59 | 21.5 | 0.15 | 7.4 |
 | Ridge-F2 | comparison model | F2 | 2.49 | 3.58 | 22.0 | 0.15 | 7.0 |
 | XGBoost-F2 | comparison model | F2 | 2.51 | 3.67 | 22.0 | 0.12 | 6.2 |
 | LightGBM-F2 | comparison model | F2 | 2.52 | 3.70 | 21.9 | 0.10 | 6.1 |
@@ -107,6 +111,7 @@ Every number reported in the README, the scorecard and the paper comes from this
 | LightGBM-F2 | comparison model | F2 | 3.12 | 3.43 | 25.9 | -1.12 | -83.5 |
 | LightGBM-F0 | comparison model | F0 | 3.12 | 3.47 | 26.4 | -1.17 | -83.8 |
 | ETS | comparison model | F0 (history only) | 3.30 | 3.99 | 28.1 | -1.86 | -94.4 |
+| Local linear trend (state space) | exploratory (spec pre-declared, added after earlier results) | F0 (history only) | 3.64 | 4.26 | 31.5 | -2.27 | -114.1 |
 
 ## E3: Pooled four-state series, rolling origin (stage 09)
 
